@@ -1,0 +1,14 @@
+﻿@using HomeSimulation1.Areas.Admin.ViewModels.Employee
+@model CreatePositionVM
+<div>
+    <h2>Create Position</h2>
+    <form asp-controller="Position" asp-action="Create" method="post">
+        <div class="form-group">
+            <label for="Name">Name</label>
+            <input asp-for="Name" type="text" class="form-control" id="name" placeholder="Enter name">
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+ 

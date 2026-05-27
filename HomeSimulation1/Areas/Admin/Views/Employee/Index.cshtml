@@ -1,0 +1,51 @@
+﻿@using HomeSimulation1.Models
+@model List<Employee>
+<div>
+    <a asp-controller="Employee" asp-action="Create" class="btn btn-primary">Create Employee</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Surname</th>
+                <th scope="col">Position</th>
+                <th scope="col">Image</th>
+                <th scope="col">Deleted Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (Employee employee in Model)
+            {
+                <tr>
+                    <th scope="row">@employee.Id</th>
+                    <td>@employee.Name</td>
+                    <td>@employee.Surname</td>
+                    <td>@employee.Position.Name</td>
+                    <td>
+                        <img height="80px" width="80px" src="~/uploads/employees/@employee.ImageUrl" />
+                    </td>
+                    <td>@employee.IsDeleted</td>
+                    <td>
+                        <a class="btn btn-warning" asp-controller="Employee" asp-action="Update" asp-route-id="@employee.Id">Update</a>
+                    </td>
+                    <td>
+                        @if (employee.IsDeleted)
+                        {
+                            <form asp-controller="Employee" asp-action="Restore" asp-route-id="@employee.Id">
+                                <button type="submit" class="btn btn-success">Restore</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Employee" asp-action="Delete" asp-route-id="@employee.Id">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

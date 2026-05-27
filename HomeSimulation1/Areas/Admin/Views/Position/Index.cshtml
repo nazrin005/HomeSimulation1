@@ -1,0 +1,49 @@
+﻿@using HomeSimulation1.Models
+@model List<Position>
+<a asp-controller="Position" asp-action="Create" class="btn btn-primary">Create Position</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Delete Status</th>
+            <th scope="col">Delete</th>
+            <th scope="col">Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach (Position position in Model)
+            {
+                <tr>
+                    <th scope="row">@position.Id</th>
+                    <td>@position.Name</td>
+                    @if (position.IsDeleted == false)
+                    {
+                        <td><span class="text-success">Active</span></td>
+                    }
+                    else
+                    {
+                        <td><span class="text-danger">InActive</span></td>
+                    }
+                    <td>
+                        @if (position.IsDeleted == false)
+                        {
+                            <form asp-controller="Position" asp-action="Delete" asp-route-id="@position.Id">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Position" asp-action="Restore" asp-route-id="@position.Id">
+                                <button type="submit" class="btn btn-success">Restore</button>
+                            </form>
+                        }
+                    </td>
+                    <td><a asp-controller="Position" asp-action="Update" asp-route-id="@position.Id" class="btn btn-warning">Update</a></td>
+                </tr>
+            }
+        }
+     
+    </tbody>
+</table>
